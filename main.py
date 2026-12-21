@@ -1,4 +1,4 @@
-from linked_list import (                       # ambil isi dari file linked_list.py
+from doublelinkedlist import (                       # ambil isi dari file linked_list.py
     DoubleLinkedListPerkakas, DoubleLinkedListHistori,
     lapor_data_masuk, lapor_data_keluar, tampil_ringkasan,
 )
