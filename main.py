@@ -1,11 +1,14 @@
-from doublelinkedlist import (                       # ambil isi dari file linked_list.py
+from doublelinkedlist import (                  # file linked list (nama sesuai import di sorting)
     DoubleLinkedListPerkakas, DoubleLinkedListHistori,
     lapor_data_masuk, lapor_data_keluar, tampil_ringkasan,
 )
+from search import menu_search               # file searching
+from sorting import menu_sorting                # file sorting
 
 
-def menu_laporan(perkakas, histori):            # submenu laporan
-    print("\na. Semua histori\nb. Data masuk\nc. Data keluar\nd. Ringkasan")
+def menu_laporan(perkakas, histori):            # submenu laporan (Menu 4)
+    print("\n======== MENU LAPORAN ========")
+    print("a. Semua histori\nb. Histori data masuk\nc. Histori data keluar\nd. Ringkasan inventaris")
     pilih = input("Pilih: ").strip().lower()    # lower() supaya "A" sama dengan "a"
     if pilih == "a":
         histori.tampil("ALL")
@@ -20,12 +23,32 @@ def menu_laporan(perkakas, histori):            # submenu laporan
 
 
 def main():
-    perkakas = DoubleLinkedListPerkakas()       # list barang (dibuat sekali saja)
-    histori = DoubleLinkedListHistori()         # list catatan
-    while True:                                 # menu terus berulang
-        print("\n======== INVENTARIS BENGKEL ========")
-        print("1. Tampil Perkakas\n2. Data Masuk\n3. Data Keluar\n4. Laporan\n0. Keluar")
+    perkakas = DoubleLinkedListPerkakas()       # satu list barang, dipakai bersama semua menu
+    histori = DoubleLinkedListHistori()         # satu list histori
+
+    # data awal: (ID, Nama, Stok), dimasukkan satu per satu ke akhir linked list
+    data_awal = [
+        ("K001", "Kunci Inggris", 3),
+        ("P001", "Tang", 1),
+        ("K002", "Kunci Pas", 5),
+        ("K003", "Obeng Plus", 2),
+        ("B001", "Palu", 6),
+    ]
+    for id_barang, nama, stok in data_awal:     # ulangi untuk tiap data
+        perkakas.tambah_akhir(id_barang, nama, stok)
+        histori.tambah("MASUK", id_barang, nama, stok, "Stok awal", "Sistem")  # catat di histori
+
+    while True:
+        print("\n======== SISTEM INVENTARIS PERKAKAS BENGKEL ========")
+        print("1. Tampil Semua Perkakas")
+        print("2. Pelaporan Data Masuk")
+        print("3. Pelaporan Data Keluar")
+        print("4. Laporan Inventaris")
+        print("5. Cari Perkakas   (Searching)")
+        print("6. Urutkan Perkakas (Sorting)")
+        print("0. Keluar")
         pilih = input("Pilih menu: ").strip()
+
         if pilih == "1":
             perkakas.tampil_semua()
         elif pilih == "2":
@@ -34,13 +57,16 @@ def main():
             lapor_data_keluar(perkakas, histori)
         elif pilih == "4":
             menu_laporan(perkakas, histori)
-        # menu sorting & searching dari temanmu ditambahkan di sini
+        elif pilih == "5":
+            menu_search(perkakas)               # kirim list barang ke fungsi searching
+        elif pilih == "6":
+            menu_sorting(perkakas)              # kirim list barang ke fungsi sorting
         elif pilih == "0":
             print("Program selesai.")
-            break                               # hentikan perulangan
+            break
         else:
             print("Pilihan tidak ada.")
 
 
-if __name__ == "__main__":                      # jalan hanya jika file ini dijalankan langsung
+if __name__ == "__main__":
     main()
