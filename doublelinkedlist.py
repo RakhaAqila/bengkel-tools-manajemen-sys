@@ -55,13 +55,16 @@ class DoubleLinkedListPerkakas:
         if self.kosong():
             print("Belum ada data perkakas.")
             return
+        print("\n================ LIST PERKAKAS ================")
+        print(f"{'No':<4}{'ID':<8}{'Nama':<20}{'Stok':>5}")   # judul kolom
+        print("-" * 37)                                        # garis pemisah
         cur = self.head
         no = 1
-        print("\n================ LIST PERKAKAS ================")
         while cur:
-            print(f"{no}. [{cur.id_barang}] {cur.nama} | Stok: {cur.stok}")
+            print(f"{no:<4}{cur.id_barang:<8}{cur.nama:<20}{cur.stok:>5}")
             cur = cur.next
             no += 1
+        print("-" * 37)
         print(f"Total jenis perkakas: {self.size}")
 
     # Helper untuk integrasi modul Sorting/Searching milik temanmu
