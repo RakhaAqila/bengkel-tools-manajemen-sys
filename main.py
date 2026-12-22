@@ -26,16 +26,16 @@ def main():
     perkakas = DoubleLinkedListPerkakas()       # satu list barang, dipakai bersama semua menu
     histori = DoubleLinkedListHistori()         # satu list histori
 
-    # data awal: (ID, Nama, Stok), dimasukkan satu per satu ke akhir linked list
+    # data awal: (ID, Nama, Stok, Kategori, Lokasi, Stok Minimum)
     data_awal = [
-        ("K001", "Kunci Inggris", 3),
-        ("P001", "Tang", 1),
-        ("K002", "Kunci Pas", 5),
-        ("K003", "Obeng Plus", 2),
-        ("B001", "Palu", 6),
+        ("K001", "Kunci Inggris", 3, "Alat Tangan", "Rak A1", 2),
+        ("P001", "Tang", 1, "Alat Tangan", "Rak A2", 3),
+        ("K002", "Kunci Pas", 5, "Alat Tangan", "Rak A1", 4),
+        ("K003", "Obeng Plus", 2, "Alat Tangan", "Rak B1", 2),
+        ("B001", "Palu", 6, "Alat Pukul", "Rak C1", 2),
     ]
-    for id_barang, nama, stok in data_awal:     # ulangi untuk tiap data
-        perkakas.tambah_akhir(id_barang, nama, stok)
+    for id_barang, nama, stok, kategori, lokasi, stok_min in data_awal:     # ulangi untuk tiap data
+        perkakas.tambah_akhir(id_barang, nama, stok, kategori, lokasi, stok_min)
         histori.tambah("MASUK", id_barang, nama, stok, "Stok awal", "Sistem")  # catat di histori
 
     while True:

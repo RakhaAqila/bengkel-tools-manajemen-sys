@@ -1,8 +1,11 @@
 class Perkakas:
-    def __init__(self, id_barang, nama, stok):
+    def __init__(self, id_barang, nama, stok, kategori="-", lokasi="-", stok_min=0):
         self.id_barang = id_barang
         self.nama = nama
         self.stok = stok
+        self.kategori = kategori
+        self.lokasi = lokasi
+        self.stok_min = stok_min
         self.prev = None
         self.next = None
 
@@ -38,10 +41,10 @@ class DoubleLinkedListPerkakas:
             cur = cur.next
         return None
 
-    def tambah_akhir(self, id_barang, nama, stok):
+    def tambah_akhir(self, id_barang, nama, stok, kategori="-", lokasi="-", stok_min=0):
         if self.cari_by_id_atau_nama(id_barang):
             return False
-        baru = Perkakas(id_barang, nama, stok)
+        baru = Perkakas(id_barang, nama, stok, kategori, lokasi, stok_min)
         if self.kosong():
             self.head = self.tail = baru
         else:
@@ -56,15 +59,15 @@ class DoubleLinkedListPerkakas:
             print("Belum ada data perkakas.")
             return
         print("\n================ LIST PERKAKAS ================")
-        print(f"{'No':<4}{'ID':<8}{'Nama':<20}{'Stok':>5}")   # judul kolom
-        print("-" * 37)                                        # garis pemisah
+        print(f"{'No':<4}{'ID':<8}{'Nama':<20}{'Kategori':<14}{'Lokasi':<10}{'Stok':>5}{'Min':>5}")   # judul kolom
+        print("-" * 66)                                        # garis pemisah
         cur = self.head
         no = 1
         while cur:
-            print(f"{no:<4}{cur.id_barang:<8}{cur.nama:<20}{cur.stok:>5}")
+            print(f"{no:<4}{cur.id_barang:<8}{cur.nama:<20}{cur.kategori:<14}{cur.lokasi:<10}{cur.stok:>5}{cur.stok_min:>5}")
             cur = cur.next
             no += 1
-        print("-" * 37)
+        print("-" * 66)
         print(f"Total jenis perkakas: {self.size}")
 
     # Helper untuk integrasi modul Sorting/Searching milik temanmu
@@ -145,6 +148,17 @@ def _input_int_positif(label):
             print("Masukkan angka bulat lebih dari 0.")
 
 
+def _input_int_nol(label):
+    while True:
+        try:
+            nilai = int(input(label))
+            if nilai < 0:
+                raise ValueError
+            return nilai
+        except ValueError:
+            print("Masukkan angka bulat 0 atau lebih.")
+
+
 # [Menu 2] Pelaporan Data Masuk
 def lapor_data_masuk(dll_perkakas, dll_histori):
     print("\n================ PELAPORAN DATA MASUK ================")
@@ -157,7 +171,13 @@ def lapor_data_masuk(dll_perkakas, dll_histori):
     if target is None:
         print("Barang belum terdaftar. Masukkan ID baru untuk mendaftarkan perkakas.")
         id_baru = input("ID Barang Baru                     : ").strip()
-        if dll_perkakas.tambah_akhir(id_baru, keyword, jumlah):
+        if not id_baru:
+            print("ID tidak boleh kosong, gagal menambah data.")
+            return
+        kategori = input("Kategori Alat                      : ").strip() or "-"
+        lokasi = input("Lokasi Penyimpanan                 : ").strip() or "-"
+        stok_min = _input_int_nol("Stok Minimum                       : ")
+        if dll_perkakas.tambah_akhir(id_baru, keyword, jumlah, kategori, lokasi, stok_min):
             dll_histori.tambah("MASUK", id_baru, keyword, jumlah, keterangan, pelapor)
             print("Perkakas baru ditambahkan & histori tercatat.")
         else:
