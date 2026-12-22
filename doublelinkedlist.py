@@ -148,7 +148,7 @@ def _input_int_positif(label):
 # [Menu 2] Pelaporan Data Masuk
 def lapor_data_masuk(dll_perkakas, dll_histori):
     print("\n================ PELAPORAN DATA MASUK ================")
-    keyword = input("Masukkan ID barang atau Nama Barang : ").strip()
+    keyword = input("Masukkan Nama Barang : ").strip()
     jumlah = _input_int_positif("Masukkan jumlah unit masuk         : ")
     keterangan = input("Keterangan                         : ").strip()
     pelapor = input("Nama Pelapor                       : ").strip()
