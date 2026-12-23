@@ -1,6 +1,6 @@
 from doublelinkedlist import (                  # file linked list (nama sesuai import di sorting)
     DoubleLinkedListPerkakas, DoubleLinkedListHistori,
-    lapor_data_masuk, lapor_data_keluar, tampil_ringkasan,
+    lapor_data_masuk, lapor_data_keluar, tampil_ringkasan, hapus_data,
 )
 from search import menu_search               # file searching
 from sorting import menu_sorting                # file sorting
@@ -46,6 +46,7 @@ def main():
         print("4. Laporan Inventaris")
         print("5. Cari Perkakas   (Searching)")
         print("6. Urutkan Perkakas (Sorting)")
+        print("7. Hapus Perkakas")          # di bawah print menu 6
         print("0. Keluar")
         pilih = input("Pilih menu: ").strip()
 
@@ -61,6 +62,8 @@ def main():
             menu_search(perkakas)               # kirim list barang ke fungsi searching
         elif pilih == "6":
             menu_sorting(perkakas)              # kirim list barang ke fungsi sorting
+        elif pilih == "7":                  # di atas pilih == "0"
+            hapus_data(perkakas, histori)
         elif pilih == "0":
             print("Program selesai.")
             break
