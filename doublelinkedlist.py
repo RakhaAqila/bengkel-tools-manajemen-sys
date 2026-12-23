@@ -54,6 +54,18 @@ class DoubleLinkedListPerkakas:
         self.size += 1
         return True
 
+    def hapus(self, node):
+        if node.prev:
+            node.prev.next = node.next
+        else:
+            self.head = node.next
+        if node.next:
+            node.next.prev = node.prev
+        else:
+            self.tail = node.prev
+        node.prev = node.next = None
+        self.size -= 1
+
     def tampil_semua(self):
         if self.kosong():
             print("Belum ada data perkakas.")
@@ -232,3 +244,16 @@ def tampil_ringkasan(dll_perkakas, dll_histori):
     print(f"Total unit stok aktif: {total_stok}")
     print(f"Total unit masuk     : {total_masuk}")
     print(f"Total unit keluar    : {total_keluar}")
+
+#  [Menu Hapus Data-thp1]
+def hapus_data(dll_perkakas, dll_histori):
+    print("\n================ HAPUS PERKAKAS ================")
+    keyword = input("Masukkan ID atau Nama Barang : ").strip()
+    target = dll_perkakas.cari_by_id_atau_nama(keyword)
+    if target is None:
+        print("Barang tidak ditemukan.")
+        return
+    pelapor = input("Nama Pelapor                 : ").strip()
+    dll_perkakas.hapus(target)
+    dll_histori.tambah("KELUAR", target.id_barang, target.nama, target.stok, "Data dihapus", pelapor)
+    print(f"Data {target.nama} berhasil dihapus.")
